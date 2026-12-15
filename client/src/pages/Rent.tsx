@@ -138,7 +138,7 @@ export default function Rent() {
               type="month"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="rounded-full border border-line bg-card px-4 py-2.5 text-sm font-bold outline-none"
+              className="w-48 shrink-0 rounded-full border border-line bg-card px-4 py-2.5 text-sm font-bold outline-none"
             />
             <button
               onClick={() => generateMutation.mutate()}
@@ -274,7 +274,7 @@ export default function Rent() {
               <p className="font-display text-lg font-extrabold">No bills for this month</p>
               <p className="mt-1 text-sm text-muted">
                 Use “Generate bills” above — a bill will be created for every active tenant.
-                Beech month me join karne wale ka rent pro-rata hoga.
+                Tenants who join mid-month are charged pro-rata rent.
               </p>
             </div>
           ) : (
@@ -293,7 +293,7 @@ export default function Rent() {
                         <p className="mt-0.5 text-xs text-muted">
                           Rent {money(bill.rentAmount)}
                           {bill.previousBalance > 0 &&
-                            ` · Purana balance ${money(bill.previousBalance)}`}
+                            ` · Previous balance ${money(bill.previousBalance)}`}
                           {bill.lateFee > 0 && ` · Late fee ${money(bill.lateFee)}`}
                           {bill.paidAmount > 0 && ` · Paid ${money(bill.paidAmount)}`}
                         </p>
@@ -314,6 +314,18 @@ export default function Rent() {
                         >
                           {STATUS_LABELS[bill.status]}
                         </span>
+                        {bill.balance > 0 && bill.tenantPhone && (
+                          <a
+                            href={`https://wa.me/91${bill.tenantPhone}?text=${encodeURIComponent(
+                              `Hello ${bill.tenantName ?? ''}, your rent of Rs ${bill.totalPayable.toLocaleString('en-IN')} for ${activeProperty?.name ?? 'the PG'} is ${bill.status === 'overdue' ? 'overdue' : 'due'}. Please make the payment on time. Thank you.`,
+                            )}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rounded-full bg-[#25D366] px-4 py-2 text-xs font-extrabold text-white"
+                          >
+                            WhatsApp
+                          </a>
+                        )}
                         {bill.balance > 0 && (
                           <button
                             onClick={() => {
@@ -322,7 +334,7 @@ export default function Rent() {
                             }}
                             className="rounded-full bg-deep px-4 py-2 text-xs font-extrabold text-cream"
                           >
-                            Payment lo
+                            Record payment
                           </button>
                         )}
                       </div>
@@ -365,8 +377,8 @@ export default function Rent() {
                               : 'Save full payment'}
                         </button>
                         <span className="text-xs text-muted">
-                          An amount below the balance is a partial payment; the rest carries to the next bill
-                          dikhega.
+                          An amount below the balance is a partial payment; the rest
+                          carries to the next bill.
                         </span>
                       </div>
                     )}

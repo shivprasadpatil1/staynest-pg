@@ -24,6 +24,22 @@ body {
   font-family: var(--font-body);
 }
 
+/* Soft gradient mesh behind the app — sage, mint and a hint of warm amber.
+   Fixed and non-interactive so content stays readable while scrolling. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 28rem at 8% -6%, rgba(127, 169, 140, 0.32), transparent 62%),
+    radial-gradient(36rem 24rem at 96% 4%, rgba(227, 239, 225, 0.9), transparent 60%),
+    radial-gradient(30rem 22rem at 82% 96%, rgba(251, 240, 217, 0.75), transparent 62%),
+    radial-gradient(26rem 20rem at 4% 88%, rgba(249, 227, 222, 0.45), transparent 60%),
+    linear-gradient(160deg, #f9f7f0 0%, #f3f1e7 48%, #eef2e8 100%);
+}
+
 @media (max-width: 640px) {
   h1 {
     font-size: 1.65rem;

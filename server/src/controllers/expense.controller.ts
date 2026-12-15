@@ -19,8 +19,8 @@ const categorySchema = z.enum([
 const expenseSchema = z.object({
   propertyId: z.string().min(1),
   category: categorySchema,
-  amount: z.number().positive('Amount must be greater than zero'),
-  date: z.coerce.date().default(() => new Date()),
+  amount: z.number().positive('Amount must be greater than zero').max(10000000),
+  date: z.coerce.date().refine((date) => date.getTime() <= Date.now() + 24 * 60 * 60 * 1000, 'Expense date cannot be in the future').default(() => new Date()),
   note: z.string().trim().optional(),
 });
 

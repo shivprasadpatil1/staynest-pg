@@ -112,7 +112,7 @@ export default function Reports() {
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="rounded-full border border-line bg-card px-4 py-2.5 text-sm font-bold outline-none"
+            className="w-48 shrink-0 rounded-full border border-line bg-card px-4 py-2.5 text-sm font-bold outline-none"
           />
         )}
       </header>

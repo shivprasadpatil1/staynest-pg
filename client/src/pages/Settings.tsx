@@ -149,7 +149,7 @@ export default function Settings() {
     {
       key: 'reminderOnDue',
       label: 'Email on due date',
-      detail: 'Due date wale din reminder',
+      detail: 'Reminder on the due date',
     },
     {
       key: 'reminderOverdue',
@@ -323,12 +323,17 @@ export default function Settings() {
                     />
                   </label>
                 ))}
-                <div className="flex items-center justify-between gap-3 py-3 opacity-60">
+                <div className="flex items-center justify-between gap-3 py-3">
                   <span>
                     <span className="block text-sm font-bold">WhatsApp reminder</span>
-                    <span className="text-xs text-muted">Coming in Phase 2</span>
+                    <span className="text-xs text-muted">
+                      Free click-to-send from the Rent page — tap WhatsApp next to
+                      any unpaid bill
+                    </span>
                   </span>
-                  <input type="checkbox" disabled className="h-5 w-5" />
+                  <span className="rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-deep">
+                    On
+                  </span>
                 </div>
               </div>
             </div>
@@ -340,8 +345,12 @@ export default function Settings() {
               <div className="mt-2 divide-y divide-line text-sm">
                 <div className="flex items-center justify-between py-3">
                   <span>
-                    <b>{user?.name}</b>
-                    <span className="block text-xs text-muted">Full access</span>
+                    <b>{user?.name} (you)</b>
+                    <span className="block text-xs text-muted">
+                      {user?.role === 'owner'
+                        ? 'Full access'
+                        : 'Daily operations, cannot delete payments or change settings'}
+                    </span>
                   </span>
                   <span className="rounded-full bg-mint px-3 py-1 text-xs font-extrabold capitalize text-deep">
                     {user?.role}

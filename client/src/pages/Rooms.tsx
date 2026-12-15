@@ -321,7 +321,7 @@ export default function Rooms() {
             >
               {roomMutation.isPending
                 ? 'Saving…'
-                : `Save room — ${roomForm.capacity} beds auto ban jayenge`}
+                : `Save room — ${roomForm.capacity} beds will be created`}
             </button>
           </div>
         </form>

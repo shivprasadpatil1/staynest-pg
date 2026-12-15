@@ -8,28 +8,42 @@ import { ApiError, asyncHandler } from '../middleware/error';
 import { effectiveOwnerId, type AuthRequest } from '../middleware/auth';
 import { logAudit } from '../utils/audit';
 
+const indianMobile = z.string().trim().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number');
+
 const createTenantSchema = z.object({
-  name: z.string().trim().min(2, 'Tenant name is required'),
-  phone: z.string().trim().min(10, 'Valid phone number is required'),
+  name: z.string().trim().min(2, 'Tenant name is required').max(80),
+  phone: indianMobile,
   email: z.string().trim().email().optional().or(z.literal('')),
-  emergencyName: z.string().trim().optional(),
-  emergencyPhone: z.string().trim().optional(),
+  emergencyName: z.string().trim().max(80).optional(),
+  emergencyPhone: indianMobile.optional().or(z.literal('')),
   idProofType: z.string().trim().optional(),
   idProofNumber: z.string().trim().optional(),
-  depositAmount: z.number().min(0).default(0),
-  joiningDate: z.coerce.date(),
+  depositAmount: z.number().min(0).max(1000000).default(0),
+  // Past dates are allowed: existing tenants are often added to the system
+  // after they have already been living in the PG. A short future window
+  // covers advance bookings.
+  joiningDate: z.coerce
+    .date()
+    .refine(
+      (date) => date.getTime() >= Date.now() - 5 * 365 * 24 * 60 * 60 * 1000,
+      'Joining date cannot be more than 5 years in the past',
+    )
+    .refine(
+      (date) => date.getTime() <= Date.now() + 30 * 24 * 60 * 60 * 1000,
+      'Joining date cannot be more than 30 days in the future',
+    ),
   bedId: z.string().min(1, 'Bed selection is required'),
-  monthlyRent: z.number().min(0).optional(),
+  monthlyRent: z.number().positive().max(1000000).optional(),
   notes: z.string().trim().optional(),
 });
 
 const updateTenantSchema = z.object({
-  name: z.string().trim().min(2).optional(),
-  phone: z.string().trim().min(10).optional(),
+  name: z.string().trim().min(2).max(80).optional(),
+  phone: indianMobile.optional(),
   email: z.string().trim().email().optional().or(z.literal('')),
   emergencyName: z.string().trim().optional(),
-  emergencyPhone: z.string().trim().optional(),
-  depositAmount: z.number().min(0).optional(),
+  emergencyPhone: indianMobile.optional().or(z.literal('')),
+  depositAmount: z.number().min(0).max(1000000).optional(),
   notes: z.string().trim().optional(),
   status: z.enum(['active', 'notice']).optional(),
   expectedLeaveDate: z.coerce.date().optional(),

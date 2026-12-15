@@ -127,7 +127,7 @@ export default function Expenses() {
               type="month"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="rounded-full border border-line bg-card px-4 py-2.5 text-sm font-bold outline-none"
+              className="w-48 shrink-0 rounded-full border border-line bg-card px-4 py-2.5 text-sm font-bold outline-none"
             />
             <button
               onClick={() => setShowForm((v) => !v)}
@@ -263,7 +263,7 @@ export default function Expenses() {
 
           <article className="rounded-3xl bg-mint p-5">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-deep">
-              Is month ka profit
+              This month's profit
             </p>
             <p className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-deep">
               {money(profit)}
@@ -281,8 +281,7 @@ export default function Expenses() {
             </div>
             {pending > 0 && (
               <p className="mt-4 text-xs font-semibold text-deep">
-                Pending {money(pending)} collect hone par profit {money(profit + pending)}{' '}
-                ho jayega.
+                Once the pending {money(pending)} is collected, profit becomes {money(profit + pending)}.
               </p>
             )}
           </article>

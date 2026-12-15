@@ -24,7 +24,7 @@ export const createNotice = asyncHandler(async (req: AuthRequest, res: Response)
       message: z.string().trim().min(3, 'Notice message is required'),
       audience: z.enum(['all', 'tenants', 'managers']).default('all'),
       isPinned: z.boolean().default(false),
-      expiresAt: z.coerce.date().optional(),
+      expiresAt: z.coerce.date().refine((date) => date.getTime() > Date.now(), 'Notice expiry must be in the future').optional(),
     })
     .parse(req.body);
 

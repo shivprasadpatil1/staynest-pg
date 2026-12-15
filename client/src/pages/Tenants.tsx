@@ -279,20 +279,39 @@ export default function Tenants() {
             />
           </label>
           <label className="text-sm font-bold">
-            Phone
+            Phone (10 digits)
             <input
               required
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
+              pattern="[6-9][0-9]{9}"
+              maxLength={10}
+              title="Enter a 10-digit mobile number starting with 6, 7, 8 or 9"
               value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })
+              }
               placeholder="9876543210"
               className={inputClass}
             />
           </label>
           <label className="text-sm font-bold">
-            Emergency phone
+            Emergency phone (10 digits)
             <input
+              type="tel"
+              inputMode="numeric"
+              pattern="[6-9][0-9]{9}"
+              maxLength={10}
+              title="Enter a 10-digit mobile number starting with 6, 7, 8 or 9"
               value={form.emergencyPhone}
-              onChange={(e) => setForm({ ...form, emergencyPhone: e.target.value })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  emergencyPhone: e.target.value.replace(/\D/g, '').slice(0, 10),
+                })
+              }
+              placeholder="9876543210"
               className={inputClass}
             />
           </label>
@@ -301,6 +320,8 @@ export default function Tenants() {
             <input
               type="date"
               required
+              min={new Date(Date.now() - 5 * 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)}
+              max={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)}
               value={form.joiningDate}
               onChange={(e) => setForm({ ...form, joiningDate: e.target.value })}
               className={inputClass}
@@ -348,7 +369,7 @@ export default function Tenants() {
               >
                 {createMutation.isPending
                   ? 'Saving…'
-                  : 'Save tenant — bed occupied ho jayega'}
+                  : 'Save tenant and assign bed'}
               </button>
             )}
           </div>
@@ -448,6 +469,25 @@ export default function Tenants() {
                             >
                               {tenant.status === 'notice' ? 'Notice cancel' : 'Notice mark'}
                             </button>
+                            {!tenant.userId ? (
+                              <button
+                                onClick={() => {
+                                  setLoginTenantId(
+                                    loginTenantId === tenant._id ? '' : tenant._id,
+                                  );
+                                  setLoginEmail(tenant.email ?? '');
+                                  setLoginPassword('');
+                                  setLoginMessage('');
+                                }}
+                                className="rounded-full bg-mint px-3 py-1.5 text-xs font-extrabold text-deep"
+                              >
+                                Create login
+                              </button>
+                            ) : (
+                              <span className="rounded-full bg-mint px-3 py-1.5 text-xs font-extrabold text-deep">
+                                Portal login active
+                              </span>
+                            )}
                             <button
                               onClick={() => {
                                 setTransferTenantId(
@@ -502,15 +542,15 @@ export default function Tenants() {
                       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-amber-soft p-3 text-sm">
                         <span className="font-semibold text-amber-ink">
                           {tenant.name} — confirm move-out? The bed will become vacant.
-                          Deposit ₹{tenant.depositAmount.toLocaleString('en-IN')} ka
-                          settlement billing module me hoga.
+                          Deposit ₹{tenant.depositAmount.toLocaleString('en-IN')} will be
+                          settled after move-out.
                         </span>
                         <button
                           disabled={moveOutMutation.isPending}
                           onClick={() => moveOutMutation.mutate(tenant._id)}
                           className="rounded-full bg-deep px-4 py-2 text-sm font-extrabold text-cream disabled:opacity-50"
                         >
-                          Haan, move out
+                          Yes, move out
                         </button>
                       </div>
                     )}
@@ -532,7 +572,7 @@ export default function Tenants() {
                             {settlementQuery.data.settlement.refundAmount > 0 &&
                               `, refund ₹${settlementQuery.data.settlement.refundAmount.toLocaleString('en-IN')}`}
                             {settlementQuery.data.settlement.payableAmount > 0 &&
-                              `, tenant se ₹${settlementQuery.data.settlement.payableAmount.toLocaleString('en-IN')} still to collect from the tenant`}
+                              `, ₹${settlementQuery.data.settlement.payableAmount.toLocaleString('en-IN')} still to collect from the tenant`}
                             .
                           </p>
                         ) : settlementQuery.data ? (
@@ -585,8 +625,8 @@ export default function Tenants() {
                               </button>
                             </div>
                             <p className="mt-2 text-xs text-muted">
-                              Deposit se pending rent clear ho jayega, bacha paisa refund
-                              hoga.
+                              Pending rent will be cleared from the deposit and the
+                              remaining amount refunded.
                             </p>
                           </>
                         ) : null}

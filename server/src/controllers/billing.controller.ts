@@ -223,9 +223,9 @@ export const listBills = asyncHandler(async (req: AuthRequest, res: Response) =>
 export const recordPayment = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { amount, mode, paidAt, note } = z
     .object({
-      amount: z.number().positive('Amount must be greater than zero'),
+      amount: z.number().positive('Amount must be greater than zero').max(10000000),
       mode: z.enum(['cash', 'upi', 'bank', 'online']),
-      paidAt: z.coerce.date().default(() => new Date()),
+      paidAt: z.coerce.date().refine((date) => date.getTime() <= Date.now() + 24 * 60 * 60 * 1000, 'Payment date cannot be in the future').default(() => new Date()),
       note: z.string().trim().optional(),
     })
     .parse(req.body);

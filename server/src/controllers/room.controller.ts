@@ -10,13 +10,13 @@ const roomSchema = z.object({
   floor: z.number().int().min(0).max(100),
   roomNumber: z.string().trim().min(1, 'Room number is required'),
   capacity: z.number().int().min(1).max(10),
-  rentPerBed: z.number().min(0),
+  rentPerBed: z.number().positive('Rent per bed must be greater than zero').max(1000000),
 });
 
 const roomUpdateSchema = z.object({
   floor: z.number().int().min(0).max(100).optional(),
   roomNumber: z.string().trim().min(1).optional(),
-  rentPerBed: z.number().min(0).optional(),
+  rentPerBed: z.number().positive().max(1000000).optional(),
 });
 
 async function findOwnedProperty(req: AuthRequest, id: string) {

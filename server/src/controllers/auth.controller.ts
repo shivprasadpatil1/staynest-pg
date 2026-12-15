@@ -16,7 +16,7 @@ import {
 const registerSchema = z.object({
   name: z.string().trim().min(2, 'Name is required'),
   email: z.string().trim().email('Valid email is required'),
-  phone: z.string().trim().optional(),
+  phone: z.string().trim().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number').optional().or(z.literal('')),
   password: z
     .string()
     .min(8, 'Password must be at least 8 characters')
