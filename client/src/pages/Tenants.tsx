@@ -226,7 +226,7 @@ export default function Tenants() {
           <p className="mt-1 text-sm text-muted">
             {activeProperty
               ? `${activeProperty.name} · ${activeCount} active · ${noticeCount} on notice · ${vacantBeds.length} beds vacant`
-              : 'Pehle Rooms page se property add karo'}
+              : 'Add a property from the Rooms page first'}
           </p>
         </div>
         {activeProperty && (
@@ -320,14 +320,14 @@ export default function Tenants() {
             />
           </label>
           <label className="text-sm font-bold">
-            Bed assign karo
+            Assign a bed
             <select
               required
               value={form.bedId}
               onChange={(e) => setForm({ ...form, bedId: e.target.value })}
               className={inputClass}
             >
-              <option value="">Vacant bed chuno…</option>
+              <option value="">Choose a vacant bed…</option>
               {vacantBeds.map((bed) => (
                 <option key={bed.bedId} value={bed.bedId}>
                   {bed.label}
@@ -338,7 +338,7 @@ export default function Tenants() {
           <div className="sm:col-span-2 lg:col-span-3">
             {vacantBeds.length === 0 ? (
               <p className="text-sm font-semibold text-amber-ink">
-                Koi bed khaali nahi hai — pehle Rooms page se naya room add karo.
+                No vacant beds — add a new room from the Rooms page first.
               </p>
             ) : (
               <button
@@ -363,7 +363,7 @@ export default function Tenants() {
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Naam ya phone search karo"
+                placeholder="Search by name or phone"
                 className="w-full bg-transparent font-medium text-ink outline-none"
               />
             </label>
@@ -391,13 +391,13 @@ export default function Tenants() {
 
           {tenantsQuery.isLoading ? (
             <p className="py-14 text-center text-sm font-semibold text-muted">
-              Tenants load ho rahe hain…
+              Loading tenants…
             </p>
           ) : visibleTenants.length === 0 ? (
             <div className="mt-6 rounded-3xl border border-dashed border-line bg-card px-6 py-12 text-center">
-              <p className="font-display text-lg font-extrabold">Koi tenant nahi mila</p>
+              <p className="font-display text-lg font-extrabold">No tenants found</p>
               <p className="mt-1 text-sm text-muted">
-                “Add tenant” se pehla tenant add karke bed assign karo.
+                Add your first tenant with “Add tenant” and assign a bed.
               </p>
             </div>
           ) : (
@@ -481,7 +481,7 @@ export default function Tenants() {
                           onChange={(e) => setTransferBedId(e.target.value)}
                           className="min-w-64 flex-1 rounded-xl border border-line bg-card px-3.5 py-2.5 text-sm font-medium outline-none"
                         >
-                          <option value="">Naya vacant bed chuno…</option>
+                          <option value="">Choose a new vacant bed…</option>
                           {vacantBeds.map((bed) => (
                             <option key={bed.bedId} value={bed.bedId}>
                               {bed.label}
@@ -501,7 +501,7 @@ export default function Tenants() {
                     {confirmMoveOutId === tenant._id && (
                       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-amber-soft p-3 text-sm">
                         <span className="font-semibold text-amber-ink">
-                          {tenant.name} ka move-out confirm karo? Bed vacant ho jayega.
+                          {tenant.name} — confirm move-out? The bed will become vacant.
                           Deposit ₹{tenant.depositAmount.toLocaleString('en-IN')} ka
                           settlement billing module me hoga.
                         </span>
@@ -518,10 +518,10 @@ export default function Tenants() {
                     {settlementTenantId === tenant._id && (
                       <div className="mt-3 rounded-2xl bg-cream p-4">
                         {settlementQuery.isLoading ? (
-                          <p className="text-sm text-muted">Hisaab load ho raha hai…</p>
+                          <p className="text-sm text-muted">Loading settlement…</p>
                         ) : settlementQuery.data?.settlement ? (
                           <p className="text-sm font-semibold text-deep">
-                            Settlement complete hai. Deposit ₹
+                            Settlement is complete. Deposit ₹
                             {settlementQuery.data.settlement.depositAmount.toLocaleString(
                               'en-IN',
                             )}
@@ -532,7 +532,7 @@ export default function Tenants() {
                             {settlementQuery.data.settlement.refundAmount > 0 &&
                               `, refund ₹${settlementQuery.data.settlement.refundAmount.toLocaleString('en-IN')}`}
                             {settlementQuery.data.settlement.payableAmount > 0 &&
-                              `, tenant se ₹${settlementQuery.data.settlement.payableAmount.toLocaleString('en-IN')} aur lena hai`}
+                              `, tenant se ₹${settlementQuery.data.settlement.payableAmount.toLocaleString('en-IN')} still to collect from the tenant`}
                             .
                           </p>
                         ) : settlementQuery.data ? (
@@ -581,7 +581,7 @@ export default function Tenants() {
                               >
                                 {settlementMutation.isPending
                                   ? 'Saving…'
-                                  : 'Settlement complete karo'}
+                                  : 'Complete settlement'}
                               </button>
                             </div>
                             <p className="mt-2 text-xs text-muted">
@@ -601,8 +601,8 @@ export default function Tenants() {
                     {loginTenantId === tenant._id && (
                       <div className="mt-3 rounded-2xl bg-cream p-4">
                         <p className="text-sm font-bold">
-                          Tenant portal login — tenant sirf apna rent, complaint aur
-                          menu dekhega.
+                          Tenant portal login — the tenant can only see their own rent, complaints and
+                          menu.
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           <input
@@ -627,7 +627,7 @@ export default function Tenants() {
                             onClick={() => loginMutation.mutate()}
                             className="rounded-full bg-deep px-5 py-2.5 text-sm font-extrabold text-cream disabled:opacity-50"
                           >
-                            {loginMutation.isPending ? 'Creating…' : 'Login create karo'}
+                            {loginMutation.isPending ? 'Creating…' : 'Create login'}
                           </button>
                         </div>
                         {loginMessage && (

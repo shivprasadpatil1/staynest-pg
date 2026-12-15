@@ -23,8 +23,8 @@ export const DEMO_EMAILS = {
 export const DEMO_PASSWORD = 'demo1234';
 
 /**
- * Recruiter demo data. Idempotent: purana demo data saaf karke fresh banta hai.
- * Asli user data ko kabhi touch nahi karta, sirf demo owner ka data.
+ * Demo data. Idempotent: old demo data is cleared and recreated fresh.
+ * Never touches real user data, only the demo owner's data.
  */
 export async function seedDemoData(): Promise<void> {
   const oldOwner = await User.findOne({ email: DEMO_EMAILS.owner });
@@ -257,7 +257,7 @@ export async function seedDemoData(): Promise<void> {
       propertyId: property._id,
       tenantId: demoTenant?._id,
       title: 'Bathroom tap leaking',
-      description: 'Room 101 bathroom tap se paani tapak raha hai',
+      description: 'Water is dripping from the Room 101 bathroom tap',
       category: 'plumbing',
       priority: 'high',
       status: 'open',
@@ -288,7 +288,7 @@ export async function seedDemoData(): Promise<void> {
       ownerId: owner._id,
       propertyId: property._id,
       title: 'Rent due date reminder',
-      message: 'Har month ki 5 tarikh tak rent jama kar dein. 3 din grace period ke baad late fee lagegi.',
+      message: 'Please pay rent by the 5th of every month. A late fee applies after the 3-day grace period.',
       audience: 'all',
       isPinned: true,
       createdBy: owner._id,
@@ -296,7 +296,7 @@ export async function seedDemoData(): Promise<void> {
     {
       ownerId: owner._id,
       title: 'Water tank cleaning on Sunday',
-      message: 'Sunday subah 9 se 11 baje tak paani band rahega.',
+      message: 'Water supply will be off on Sunday from 9 to 11 AM.',
       audience: 'tenants',
       isPinned: false,
       createdBy: owner._id,

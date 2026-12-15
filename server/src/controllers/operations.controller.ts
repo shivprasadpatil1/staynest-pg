@@ -21,8 +21,8 @@ export const runReminderJob = asyncHandler(async (req: AuthRequest, res: Respons
     success: true,
     message:
       result.created === 0
-        ? 'Aaj koi naya reminder nahi bana'
-        : `${result.created} reminders bane (${result.sent} email sent, ${result.queued} queued, ${result.skipped} skipped)`,
+        ? 'No new reminders were created today'
+        : `${result.created} reminders created (${result.sent} email sent, ${result.queued} queued, ${result.skipped} skipped)`,
     result,
   });
 });
@@ -82,8 +82,8 @@ export const getSettlement = asyncHandler(async (req: AuthRequest, res: Response
 });
 
 /**
- * Final hisaab: pending rent + damage + other charges deposit se katte hain.
- * Deposit se pending rent clear karne par bills par 'deposit' payment record banta hai.
+ * Final settlement: pending rent + damage + other charges are deducted from the deposit.
+ * Clearing pending rent from the deposit creates 'deposit' payment records on the bills.
  */
 export const completeSettlement = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { damageCharges, otherCharges, note } = z
@@ -99,9 +99,9 @@ export const completeSettlement = asyncHandler(async (req: AuthRequest, res: Res
     req.params.id,
   );
   if (tenant.status !== 'left') {
-    throw new ApiError(400, 'Settlement sirf move-out ke baad hota hai');
+    throw new ApiError(400, 'Settlement can only be done after move-out');
   }
-  if (existing) throw new ApiError(409, 'Settlement already completed hai');
+  if (existing) throw new ApiError(409, 'Settlement is already completed');
 
   const totalDeductions = pendingRent + damageCharges + otherCharges;
   const refundAmount = Math.max(tenant.depositAmount - totalDeductions, 0);
@@ -161,10 +161,10 @@ export const completeSettlement = asyncHandler(async (req: AuthRequest, res: Res
     success: true,
     message:
       refundAmount > 0
-        ? `Tenant ko Rs ${refundAmount.toLocaleString('en-IN')} refund karna hai`
+        ? `Tenant ko Rs ${refundAmount.toLocaleString('en-IN')} to refund to the tenant`
         : payableAmount > 0
-          ? `Tenant se Rs ${payableAmount.toLocaleString('en-IN')} aur lena hai`
-          : 'Hisaab barabar, kuch lena-dena nahi',
+          ? `Tenant se Rs ${payableAmount.toLocaleString('en-IN')} still to collect from the tenant`
+          : 'Accounts are settled, nothing to pay or refund',
     settlement,
   });
 });

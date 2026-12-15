@@ -88,8 +88,8 @@ export default function Rent() {
     onSuccess: (data) => {
       setMessage(
         data.created > 0
-          ? `${data.created} bills ban gaye${data.skipped ? `, ${data.skipped} pehle se the` : ''}.`
-          : 'Is month ke bills pehle se bane hue hain, duplicate nahi bana.',
+          ? `${data.created} bills created${data.skipped ? `, ${data.skipped} already existed` : ''}.`
+          : 'Bills for this month already exist, so no duplicates were created.',
       );
       setError('');
       refresh();
@@ -101,7 +101,7 @@ export default function Rent() {
     mutationFn: (bill: RentBill) =>
       recordPayment(bill._id, Number(amount), mode),
     onSuccess: (data) => {
-      setMessage(`Payment record ho gaya. Receipt: ${data.payment.receiptNumber}`);
+      setMessage(`Payment recorded. Receipt: ${data.payment.receiptNumber}`);
       setLastPayment({ id: data.payment._id, receipt: data.payment.receiptNumber });
       setError('');
       setPayingBillId('');
@@ -129,7 +129,7 @@ export default function Rent() {
           <p className="mt-1 text-sm text-muted">
             {activeProperty
               ? `${activeProperty.name} · Due date ${activeProperty.rentDueDay}th · Grace ${activeProperty.graceDays} days · Late fee ₹${activeProperty.lateFeePerDay}/day`
-              : 'Pehle Rooms page se property add karo'}
+              : 'Add a property from the Rooms page first'}
           </p>
         </div>
         {activeProperty && (
@@ -164,7 +164,7 @@ export default function Rent() {
               }
               className="rounded-full bg-deep px-4 py-1.5 text-xs font-extrabold text-cream"
             >
-              Receipt PDF download
+              Download receipt PDF
             </button>
           )}
         </div>
@@ -214,7 +214,7 @@ export default function Rent() {
             {
               label: 'Late fee',
               value: money(summary.totalLateFee),
-              hint: 'Grace period ke baad',
+              hint: 'After the grace period',
             },
           ].map((kpi) => (
             <article key={kpi.label} className="rounded-2xl border border-line bg-card p-4">
@@ -238,7 +238,7 @@ export default function Rent() {
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Tenant ya room search karo"
+                placeholder="Search by tenant or room"
                 className="w-full bg-transparent font-medium text-ink outline-none"
               />
             </label>
@@ -267,13 +267,13 @@ export default function Rent() {
 
           {billsQuery.isLoading ? (
             <p className="py-14 text-center text-sm font-semibold text-muted">
-              Bills load ho rahe hain…
+              Loading bills…
             </p>
           ) : visibleBills.length === 0 ? (
             <div className="mt-6 rounded-3xl border border-dashed border-line bg-card px-6 py-12 text-center">
-              <p className="font-display text-lg font-extrabold">Is month ka koi bill nahi hai</p>
+              <p className="font-display text-lg font-extrabold">No bills for this month</p>
               <p className="mt-1 text-sm text-muted">
-                Upar “Generate bills” dabao — har active tenant ka bill apne aap ban jayega.
+                Use “Generate bills” above — a bill will be created for every active tenant.
                 Beech month me join karne wale ka rent pro-rata hoga.
               </p>
             </div>
@@ -361,11 +361,11 @@ export default function Rent() {
                           {paymentMutation.isPending
                             ? 'Saving…'
                             : Number(amount) < bill.balance
-                              ? 'Partial payment save karo'
-                              : 'Full payment save karo'}
+                              ? 'Save partial payment'
+                              : 'Save full payment'}
                         </button>
                         <span className="text-xs text-muted">
-                          Balance se kam amount = partial payment, baki agle bill me
+                          An amount below the balance is a partial payment; the rest carries to the next bill
                           dikhega.
                         </span>
                       </div>

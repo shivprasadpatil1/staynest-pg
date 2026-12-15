@@ -31,7 +31,7 @@ export default function TenantPortal() {
     mutationFn: () => createPortalComplaint({ title, category, priority }),
     onSuccess: () => {
       setTitle('');
-      setMessage('Complaint mil gayi, team jald dekhegi.');
+      setMessage('Complaint received. The team will look into it soon.');
       setError('');
       void queryClient.invalidateQueries({ queryKey: ['portal'] });
     },
@@ -60,11 +60,11 @@ export default function TenantPortal() {
     return (
       <main className="grid min-h-screen place-items-center bg-cream px-4 font-body text-deep">
         <div className="max-w-sm rounded-3xl border border-line bg-card p-6 text-center">
-          <p className="font-display text-lg font-extrabold">Portal load nahi hua</p>
+          <p className="font-display text-lg font-extrabold">Could not load your portal</p>
           <p className="mt-2 text-sm text-muted">
             {portalQuery.error instanceof Error
               ? portalQuery.error.message
-              : 'Owner se apna tenant profile link karwao.'}
+              : 'Ask the owner to link your tenant profile.'}
           </p>
           <button
             onClick={handleLogout}
@@ -106,12 +106,12 @@ export default function TenantPortal() {
         </header>
 
         <h1 className="mt-8 font-display text-3xl font-extrabold tracking-tight">
-          Namaste, {data.tenant.name.split(' ')[0]}
+          Hello, {data.tenant.name.split(' ')[0]}
         </h1>
         <p className="mt-1 text-sm text-muted">
           {data.room
             ? `Room ${data.room.roomNumber} · Bed ${data.bed?.label ?? ''} · Monthly rent ${money(data.monthlyRent)}`
-            : 'Room allocation pending hai'}
+            : 'Room allocation is pending'}
         </p>
 
         {error && (
@@ -142,7 +142,7 @@ export default function TenantPortal() {
                 })}
               </p>
             ) : (
-              <p className="mt-2 text-sm text-mint">Abhi koi bill nahi bana</p>
+              <p className="mt-2 text-sm text-mint">No bill generated yet</p>
             )}
             <p className="mt-4 text-xs text-mint">
               Security deposit: {money(data.tenant.depositAmount)}
@@ -192,14 +192,14 @@ export default function TenantPortal() {
                 </div>
               ))}
               {data.payments.length === 0 && (
-                <p className="py-3 text-sm text-muted">Abhi koi payment record nahi.</p>
+                <p className="py-3 text-sm text-muted">No payments recorded yet.</p>
               )}
             </div>
           </article>
 
           <article className="rounded-3xl border border-line bg-card p-5">
             <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-muted">
-              <UtensilsCrossed size={14} /> Aaj ka mess menu · {DAY_NAMES[todayIndex]}
+              <UtensilsCrossed size={14} /> Today's mess menu · {DAY_NAMES[todayIndex]}
             </p>
             {todayMenu ? (
               <dl className="mt-3 space-y-2.5 text-sm">
@@ -217,7 +217,7 @@ export default function TenantPortal() {
                 </div>
               </dl>
             ) : (
-              <p className="mt-3 text-sm text-muted">Menu abhi set nahi hai.</p>
+              <p className="mt-3 text-sm text-muted">The menu is not set yet.</p>
             )}
           </article>
         </section>
@@ -238,14 +238,14 @@ export default function TenantPortal() {
                 </div>
               ))}
               {data.notices.length === 0 && (
-                <p className="py-3 text-sm text-muted">Koi notice nahi hai.</p>
+                <p className="py-3 text-sm text-muted">No notices.</p>
               )}
             </div>
           </article>
 
           <article className="rounded-3xl border border-line bg-card p-5">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
-              Meri complaints
+              My complaints
             </p>
             <form onSubmit={submitComplaint} className="mt-3 flex flex-wrap gap-2">
               <input
@@ -253,7 +253,7 @@ export default function TenantPortal() {
                 minLength={3}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Problem likho, jaise: tap leaking"
+                placeholder="Describe the problem, e.g. tap leaking"
                 className="min-w-52 flex-1 rounded-full border border-line bg-cream px-4 py-2.5 text-sm font-medium outline-none focus:border-sage"
               />
               <select
@@ -284,7 +284,7 @@ export default function TenantPortal() {
                 disabled={complaintMutation.isPending}
                 className="rounded-full bg-deep px-5 py-2.5 font-display text-sm font-extrabold text-cream disabled:opacity-60"
               >
-                {complaintMutation.isPending ? 'Sending…' : 'Complaint bhejo'}
+                {complaintMutation.isPending ? 'Sending…' : 'Send complaint'}
               </button>
             </form>
             <div className="mt-2 divide-y divide-line">
@@ -300,7 +300,7 @@ export default function TenantPortal() {
                 </div>
               ))}
               {data.complaints.length === 0 && (
-                <p className="py-3 text-sm text-muted">Koi complaint nahi hai.</p>
+                <p className="py-3 text-sm text-muted">No complaints.</p>
               )}
             </div>
           </article>

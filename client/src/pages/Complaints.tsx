@@ -216,7 +216,7 @@ export default function Complaints() {
                     ? ` · Avg resolution ${summary.avgResolutionHours} hours`
                     : ''
                 }`
-              : 'Pehle Rooms page se property add karo'}
+              : 'Add a property from the Rooms page first'}
           </p>
         </div>
         {activeProperty && tab === 'complaints' && (
@@ -367,9 +367,9 @@ export default function Complaints() {
 
           {complaints.length === 0 ? (
             <div className="mt-6 rounded-3xl border border-dashed border-line bg-card px-6 py-12 text-center">
-              <p className="font-display text-lg font-extrabold">Koi complaint nahi hai</p>
+              <p className="font-display text-lg font-extrabold">No complaints</p>
               <p className="mt-1 text-sm text-muted">
-                Sab shaant hai. Nayi complaint aaye to yahan record karo.
+                All quiet. Record new complaints here when they come in.
               </p>
             </div>
           ) : (
@@ -465,7 +465,7 @@ export default function Complaints() {
                             [complaint._id]: e.target.value,
                           }))
                         }
-                        placeholder="Update likho…"
+                        placeholder="Write an update…"
                         className="w-full rounded-full border border-line bg-cream px-3.5 py-1.5 text-xs font-medium outline-none"
                       />
                       <button
@@ -509,7 +509,7 @@ export default function Complaints() {
                   setNoticeForm({ ...noticeForm, message: e.target.value })
                 }
                 rows={2}
-                placeholder="Kal subah 10 se 12 baje tak paani band rahega."
+                placeholder="Water supply will be off tomorrow from 10 AM to 12 PM."
                 className={inputClass}
               />
             </label>
@@ -522,7 +522,7 @@ export default function Complaints() {
                     setNoticeForm({ ...noticeForm, isPinned: e.target.checked })
                   }
                 />
-                Pin karo (sabse upar dikhega)
+                Pin this notice (shows at the top)
               </label>
               <label className="flex items-center gap-2">
                 <input
@@ -532,14 +532,14 @@ export default function Complaints() {
                     setNoticeForm({ ...noticeForm, allProperties: e.target.checked })
                   }
                 />
-                Saari properties ko bhejo
+                Send to all properties
               </label>
               <button
                 type="submit"
                 disabled={noticeMutation.isPending}
                 className="rounded-full bg-deep px-5 py-2.5 font-display text-sm font-extrabold text-cream disabled:opacity-60"
               >
-                {noticeMutation.isPending ? 'Sending…' : 'Notice bhejo'}
+                {noticeMutation.isPending ? 'Sending…' : 'Send notice'}
               </button>
             </div>
           </form>
@@ -547,7 +547,7 @@ export default function Complaints() {
           <section className="mt-5 space-y-3">
             {notices.length === 0 && (
               <p className="rounded-3xl border border-dashed border-line bg-card px-6 py-10 text-center text-sm text-muted">
-                Abhi koi notice nahi hai.
+                No notices yet.
               </p>
             )}
             {notices.map((notice) => (
@@ -648,10 +648,10 @@ export default function Complaints() {
               disabled={menuMutation.isPending}
               className="rounded-full bg-deep px-5 py-3 font-display text-sm font-extrabold text-cream disabled:opacity-60"
             >
-              {menuMutation.isPending ? 'Saving…' : 'Mess menu save karo'}
+              {menuMutation.isPending ? 'Saving…' : 'Save mess menu'}
             </button>
             {menuSaved && (
-              <span className="text-sm font-semibold text-deep">Menu save ho gaya.</span>
+              <span className="text-sm font-semibold text-deep">Menu saved.</span>
             )}
           </div>
         </section>

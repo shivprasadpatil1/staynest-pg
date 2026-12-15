@@ -27,7 +27,7 @@ export async function sendReceiptPdf(
 
   const tenant = await Tenant.findById(payment.tenantId);
   if (scope.tenantUserId && tenant?.userId?.toString() !== scope.tenantUserId) {
-    throw new ApiError(403, 'Ye receipt aapki nahi hai');
+    throw new ApiError(403, 'This receipt does not belong to you');
   }
 
   const [property, bill, allocation] = await Promise.all([
@@ -122,7 +122,7 @@ export async function sendReceiptPdf(
   doc
     .fontSize(10)
     .fillColor('#555555')
-    .text('Ye computer-generated receipt hai, signature ki zaroorat nahi.');
+    .text('This is a computer-generated receipt and does not need a signature.');
 
   doc.end();
 }

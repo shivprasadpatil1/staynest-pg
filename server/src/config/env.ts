@@ -20,7 +20,7 @@ export const env = {
   mailFrom: process.env.MAIL_FROM ?? 'StayNest <no-reply@staynest.local>',
 };
 
-// Production me default secret ke saath server start hi nahi hoga.
+// In production the server refuses to start with default secrets.
 if (env.isProduction) {
   const weak = [
     env.jwtAccessSecret.includes('change-me'),
@@ -29,7 +29,7 @@ if (env.isProduction) {
   ];
   if (weak.some(Boolean)) {
     throw new Error(
-      'Production env missing: MONGODB_URI, JWT_ACCESS_SECRET, JWT_REFRESH_SECRET set karo',
+      'Production env missing: set MONGODB_URI, JWT_ACCESS_SECRET and JWT_REFRESH_SECRET',
     );
   }
 }

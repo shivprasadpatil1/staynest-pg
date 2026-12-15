@@ -95,9 +95,9 @@ export async function runReminders(
         : type === 'on_due'
           ? `Rent due today: Rs ${totalPayable.toLocaleString('en-IN')}`
           : `Rent overdue: Rs ${totalPayable.toLocaleString('en-IN')} pending`;
-    const message = `Namaste ${tenant.name}, ${property.name} ka rent Rs ${totalPayable.toLocaleString('en-IN')} ${
-      type === 'overdue' ? 'overdue hai' : 'due hai'
-    }. Kripya samay par payment kar dein. Dhanyavaad.`;
+    const message = `Hello ${tenant.name}, rent of Rs ${totalPayable.toLocaleString('en-IN')} for ${property.name} is ${
+      type === 'overdue' ? 'overdue' : 'due'
+    }. Please make the payment on time. Thank you.`;
 
     let notification;
     try {

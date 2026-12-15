@@ -51,19 +51,19 @@ export default function Reports() {
     {
       type: 'collection',
       title: 'Collection report',
-      description: 'Billed, collected aur pending ka pura hisaab',
+      description: 'Complete record of billed, collected and pending rent',
       big: data ? `${data.billing.collectionPercent}% collected` : '—',
     },
     {
       type: 'pending-dues',
       title: 'Pending dues',
-      description: 'Jinka rent baki hai, purane month ke saath',
+      description: 'Tenants with rent due, including older months',
       big: data ? `${money(data.billing.totalPending)} · ${data.billing.overdueCount} overdue` : '—',
     },
     {
       type: 'occupancy',
       title: 'Occupancy report',
-      description: 'Room-wise bhare aur khaali beds',
+      description: 'Occupied and vacant beds by room',
       big: data
         ? `${data.occupancy.occupancyPercent}% · ${data.occupancy.vacantBeds} vacant`
         : '—',
@@ -71,20 +71,20 @@ export default function Reports() {
     {
       type: 'expense-profit',
       title: 'Expense & profit',
-      description: 'Category-wise kharcha aur monthly profit',
+      description: 'Expenses by category and monthly profit',
       big: data ? `${money(data.profit)} profit` : '—',
     },
     {
       type: 'tenants',
       title: 'Tenant list',
-      description: 'Active, notice period aur left tenants',
+      description: 'Active, notice-period and former tenants',
       big: data ? `${data.tenants.active} active` : '—',
     },
     {
       type: 'settlements',
       title: 'Move-out settlements',
-      description: 'Deposit refund aur final hisaab ka record',
-      big: 'Deposit record',
+      description: 'Deposit refunds and final settlement records',
+      big: 'Deposit records',
     },
   ];
 
@@ -103,8 +103,8 @@ export default function Reports() {
           <h1 className="font-display text-3xl font-extrabold tracking-tight">Reports</h1>
           <p className="mt-1 text-sm text-muted">
             {activeProperty
-              ? `${activeProperty.name} · Har report CSV ya PDF me download hogi`
-              : 'Pehle Rooms page se property add karo'}
+              ? `${activeProperty.name} · Every report downloads as CSV or PDF`
+              : 'Add a property from the Rooms page first'}
           </p>
         </div>
         {activeProperty && (
@@ -173,10 +173,10 @@ export default function Reports() {
 
           {data && data.occupancy.vacantBeds > 0 && (
             <div className="mt-3 rounded-3xl bg-mint p-5 text-sm text-deep">
-              <b>Insight:</b> {data.occupancy.vacantBeds} beds khaali hain aur occupancy{' '}
-              {data.occupancy.occupancyPercent}% hai. Khaali beds bharne se har month
-              collection seedha badhega — pehle pending dues report se overdue tenants ko
-              reminder bhejo.
+              <b>Insight:</b> {data.occupancy.vacantBeds} beds are vacant and occupancy is{' '}
+              {data.occupancy.occupancyPercent}% . Filling vacant beds will directly increase monthly
+              collection — start by reminding overdue tenants from the pending dues report.
+              
             </div>
           )}
         </>

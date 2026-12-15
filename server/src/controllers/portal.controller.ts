@@ -19,7 +19,7 @@ import { sendReceiptPdf } from '../services/receipt';
 
 async function linkedTenant(req: AuthRequest) {
   const tenant = await Tenant.findOne({ userId: req.user?.sub });
-  if (!tenant) throw new ApiError(404, 'Tenant profile linked nahi hai');
+  if (!tenant) throw new ApiError(404, 'Tenant profile is not linked');
   return tenant;
 }
 
@@ -118,7 +118,7 @@ export const createPortalComplaint = asyncHandler(
     });
     res.status(201).json({
       success: true,
-      message: 'Complaint mil gayi, team jald dekhegi',
+      message: 'Complaint received. The team will look into it soon',
       complaint,
     });
   },
@@ -129,22 +129,22 @@ const accountSchema = z.object({
   email: z.string().trim().email(),
   password: z
     .string()
-    .min(8, 'Password kam se kam 8 characters ka ho')
-    .regex(/\d/, 'Password me kam se kam 1 number ho'),
+    .min(8, 'Password must be at least 8 characters')
+    .regex(/\d/, 'Password must contain at least 1 number'),
 });
 
-/** Owner tenant ke liye login banata hai, tenant sirf apna data dekhta hai. */
+/** Owner creates a tenant login; the tenant only sees their own data. */
 export const createTenantLogin = asyncHandler(async (req: AuthRequest, res: Response) => {
   const tenant = await Tenant.findOne({
     _id: req.params.id,
     ownerId: effectiveOwnerId(req),
   });
   if (!tenant) throw new ApiError(404, 'Tenant not found');
-  if (tenant.userId) throw new ApiError(409, 'Tenant ka login already bana hai');
+  if (tenant.userId) throw new ApiError(409, 'This tenant already has a login');
 
   const data = accountSchema.parse(req.body);
   const existing = await User.findOne({ email: data.email.toLowerCase() });
-  if (existing) throw new ApiError(409, 'Ye email already use ho raha hai');
+  if (existing) throw new ApiError(409, 'This email is already in use');
 
   const user = await User.create({
     name: data.name ?? tenant.name,
@@ -162,21 +162,21 @@ export const createTenantLogin = asyncHandler(async (req: AuthRequest, res: Resp
     entity: 'Tenant',
     entityId: tenant._id.toString(),
     propertyId: tenant.propertyId.toString(),
-    details: `${tenant.name} ke liye tenant login banaya (${user.email})`,
+    details: `${tenant.name} tenant login created (${user.email})`,
   });
 
   res.status(201).json({
     success: true,
-    message: 'Tenant login ban gaya',
+    message: 'Tenant login created',
     user: { id: user._id, name: user.name, email: user.email, role: user.role },
   });
 });
 
-/** Owner manager account banata hai. */
+/** Owner creates a manager account. */
 export const createManager = asyncHandler(async (req: AuthRequest, res: Response) => {
   const data = accountSchema.extend({ name: z.string().trim().min(2).max(80) }).parse(req.body);
   const existing = await User.findOne({ email: data.email.toLowerCase() });
-  if (existing) throw new ApiError(409, 'Ye email already use ho raha hai');
+  if (existing) throw new ApiError(409, 'This email is already in use');
 
   const user = await User.create({
     name: data.name,
@@ -190,12 +190,12 @@ export const createManager = asyncHandler(async (req: AuthRequest, res: Response
     action: 'manager.created',
     entity: 'User',
     entityId: user._id.toString(),
-    details: `Manager account banaya: ${user.name} (${user.email})`,
+    details: `Manager account created: ${user.name} (${user.email})`,
   });
 
   res.status(201).json({
     success: true,
-    message: 'Manager account ban gaya',
+    message: 'Manager account created',
     user: { id: user._id, name: user.name, email: user.email, role: user.role },
   });
 });

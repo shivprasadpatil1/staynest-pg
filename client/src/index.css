@@ -23,3 +23,20 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
 }
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  [class*='min-w-'] {
+    min-width: 0;
+  }
+}

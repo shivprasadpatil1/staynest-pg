@@ -40,7 +40,7 @@ export default function DashboardHome({
   if (propertiesQuery.isLoading) {
     return (
       <p className="py-16 text-center text-sm font-semibold text-muted">
-        Dashboard load ho raha hai…
+        Loading dashboard…
       </p>
     );
   }
@@ -52,14 +52,14 @@ export default function DashboardHome({
           Welcome to StayNest{userName ? `, ${userName.split(' ')[0]}` : ''}
         </p>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-          Dashboard real data se chalega. Pehle apna PG property aur rooms add karo,
-          phir tenants aur rent — sab numbers yahan khud aa jayenge.
+          The dashboard runs on real data. Add your PG property and rooms first,
+          then tenants and rent — every number will appear here automatically.
         </p>
         <button
           onClick={() => onNavigate('rooms')}
           className="mt-6 rounded-full bg-deep px-5 py-3 font-display text-sm font-extrabold text-cream"
         >
-          Pehla property add karo
+          Add your first property
         </button>
       </div>
     );
@@ -111,7 +111,7 @@ export default function DashboardHome({
 
       {dashboardQuery.isLoading || !data ? (
         <p className="py-14 text-center text-sm font-semibold text-muted">
-          Numbers load ho rahe hain…
+          Loading numbers…
         </p>
       ) : (
         <>
@@ -226,7 +226,7 @@ export default function DashboardHome({
                       <p className="text-sm font-extrabold">
                         {data.complaints.open} complaints open
                       </p>
-                      <p className="text-xs text-muted">Solve karna baki hai</p>
+                      <p className="text-xs text-muted">Waiting to be resolved</p>
                     </div>
                     <span className="rounded-full bg-amber-soft px-3 py-1 text-xs font-extrabold text-amber-ink">
                       View
@@ -237,7 +237,7 @@ export default function DashboardHome({
                   data.occupancy.vacantBeds === 0 &&
                   data.complaints.open === 0 && (
                   <p className="py-4 text-sm font-semibold text-deep">
-                    Sab theek hai — koi overdue rent nahi, saare beds full hain.
+                    All clear — no overdue rent and every bed is full.
                   </p>
                 )}
               </div>

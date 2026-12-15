@@ -118,7 +118,7 @@ export default function Expenses() {
           <p className="mt-1 text-sm text-muted">
             {activeProperty
               ? `${activeProperty.name} · Collection ${money(collected)} · Kharcha ${money(totalExpense)}`
-              : 'Pehle Rooms page se property add karo'}
+              : 'Add a property from the Rooms page first'}
           </p>
         </div>
         {activeProperty && (
@@ -231,7 +231,7 @@ export default function Expenses() {
         <section className="mt-6 grid gap-3 lg:grid-cols-2">
           <article className="rounded-3xl border border-line bg-card p-5">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
-              Category-wise kharcha
+              Expenses by category
             </p>
             <p className="mt-1.5 font-display text-3xl font-extrabold tracking-tight">
               {money(totalExpense)}
@@ -255,7 +255,7 @@ export default function Expenses() {
               ))}
               {expenses.length === 0 && (
                 <p className="text-sm text-muted">
-                  Is month ka koi kharcha add nahi hua hai.
+                  No expenses added this month.
                 </p>
               )}
             </div>

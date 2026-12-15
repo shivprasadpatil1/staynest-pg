@@ -3,12 +3,6 @@ import { BedDouble, IndianRupee, MessageSquareWarning } from 'lucide-react';
 import { login, register } from '../lib/api';
 import { useAuthStore } from '../store/auth';
 
-const DEMO_ACCOUNTS = [
-  { label: 'Owner demo', email: 'owner@staynest.demo' },
-  { label: 'Manager demo', email: 'manager@staynest.demo' },
-  { label: 'Tenant demo', email: 'tenant@staynest.demo' },
-];
-
 export default function Login() {
   const setAuth = useAuthStore((state) => state.setAuth);
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -134,27 +128,6 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="mt-6 border-t border-line pt-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-muted">
-            Try a demo account
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {DEMO_ACCOUNTS.map((account) => (
-              <button
-                key={account.email}
-                type="button"
-                onClick={() => {
-                  setMode('login');
-                  setEmail(account.email);
-                  setPassword('demo1234');
-                }}
-                className="rounded-full bg-mint px-4 py-2 text-xs font-extrabold text-deep"
-              >
-                {account.label}
-              </button>
-            ))}
-          </div>
-        </div>
 
         <p className="mt-6 text-center text-sm text-muted">
           {mode === 'login' ? 'New PG owner?' : 'Already have an account?'}{' '}

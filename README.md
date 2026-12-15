@@ -1,6 +1,13 @@
 # StayNest — PG / Hostel Management System
 
-Advance-level multi-property PG management SaaS for owners, managers, and tenants.
+A multi-property PG/hostel management app for owners, managers and tenants.
+
+**Live demo:** https://staynest-pg-ten.vercel.app
+
+I built this after seeing how PG owners in Pune still track rent, beds and
+complaints in notebooks and WhatsApp chats. The hard part is not CRUD — it is
+the rent maths: pro-rata rent for mid-month joining, grace period, late fee,
+partial payments and last month's balance carrying into the next bill.
 
 ## Tech Stack
 - **Frontend:** React + TypeScript + Vite + Tailwind CSS, TanStack Query, Zustand
@@ -80,25 +87,26 @@ need each other's URL — this is the step that breaks most first deploys.
 4. After the first Vercel deploy, set Render's `CLIENT_URL` to the real
    Vercel URL and redeploy the backend, then test demo login end to end.
 
-## Deploy (free tier)
-Order important hai: pehle database, phir backend, phir frontend, phir CORS update.
 
-### 1. MongoDB Atlas
-- Free cluster banao, database user banao, Network Access me `0.0.0.0/0` allow karo (Render free tier ka IP fixed nahi hota).
-- Connection string copy karo: `mongodb+srv://user:password@cluster.../staynest`
+Note: the backend runs on Render's free tier, so the first request after
+some idle time can take 30–60 seconds while the server wakes up.
 
-### 2. Backend — Render
-- Repo connect karo, `render.yaml` blueprint apne aap service bana dega.
-- Env vars bharo: `MONGODB_URI` (Atlas string), `CLIENT_URL` (abhi `http://localhost:5173`, frontend ke baad badlenge). JWT secrets Render khud generate karega. `DEMO_SEED=true` demo data ke liye hai.
-- Deploy ke baad check karo: `https://staynest-api.onrender.com/api/health`
+## Key decisions
 
-### 3. Frontend — Vercel
-- Repo import karo, Root Directory `client` rakho.
-- Env var: `VITE_API_URL=https://staynest-api.onrender.com` (apna Render URL, peeche slash nahi).
-- Deploy karo, Vercel URL milega jaise `https://staynest.vercel.app`.
+- **Bed-level allocation, not room-level.** A 3-sharing room has 3 beds with
+  separate status and rent, so occupancy and vacant-bed counts stay accurate.
+- **Atomic bed claim.** Allocating a tenant only succeeds if the bed is still
+  vacant at write time, which prevents double allocation.
+- **Billing rules live in one pure module** (`server/src/utils/billing.ts`)
+  with integration tests, because rent calculation mistakes cost real money.
+- **Permissions are checked on the backend.** Hiding a button in the UI is
+  not security; managers cannot delete payments and tenants only ever see
+  their own data.
+- **Refresh tokens are stored hashed and rotated** on every use.
 
-### 4. CORS band karo
-- Render par `CLIENT_URL` ko Vercel URL se update karo aur redeploy karo.
-- Demo login se test karo: owner@staynest.demo / demo1234
+## Known limitations
 
-Note: Render free tier par server so jata hai, pehli request me 30-60 second lag sakte hain. Ye normal hai.
+- Reminder emails need SMTP credentials; without them reminders stay queued
+  in the app instead of pretending to be sent.
+- Online rent payment (Razorpay) and WhatsApp reminders are planned next.
+- No file upload for tenant ID proof yet.

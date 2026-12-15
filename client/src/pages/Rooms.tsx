@@ -161,7 +161,7 @@ export default function Rooms() {
           <p className="mt-1 text-sm text-muted">
             {activeProperty
               ? `${activeProperty.name} · ${activeProperty.area}, ${activeProperty.city} · ${totals.beds} beds · ${totals.vacant} vacant`
-              : 'Pehle apna pehla PG property add karo'}
+              : 'Add your first PG property to get started'}
           </p>
         </div>
         <div className="flex gap-2">
@@ -241,7 +241,7 @@ export default function Rooms() {
             />
           </label>
           <label className="text-sm font-bold">
-            Amenities (comma se alag karo)
+            Amenities (separate with commas)
             <input
               value={propertyForm.amenities}
               onChange={(e) =>
@@ -329,9 +329,9 @@ export default function Rooms() {
 
       {!activeProperty && !showPropertyForm && (
         <div className="mt-8 rounded-3xl border border-dashed border-line bg-card px-6 py-14 text-center">
-          <p className="font-display text-xl font-extrabold">Abhi koi property nahi hai</p>
+          <p className="font-display text-xl font-extrabold">No property yet</p>
           <p className="mx-auto mt-2 max-w-sm text-sm text-muted">
-            Upar “Add property” se apna pehla PG add karo. Phir rooms aur beds banana start hoga.
+            Use “Add property” above to add your first PG. Then you can create rooms and beds.
           </p>
         </div>
       )}
@@ -344,7 +344,7 @@ export default function Rooms() {
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Room number search karo"
+                placeholder="Search by room number"
                 className="w-full bg-transparent font-medium text-ink outline-none"
               />
             </label>
@@ -370,7 +370,7 @@ export default function Rooms() {
             </span>
             <span>
               <i className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-sage" />
-              Vacant — click karke maintenance mark karo
+              Vacant — click to mark under maintenance
             </span>
             <span>
               <i className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#D9A94A]" />
@@ -379,12 +379,12 @@ export default function Rooms() {
           </div>
 
           {roomsQuery.isLoading ? (
-            <p className="py-14 text-center text-sm font-semibold text-muted">Rooms load ho rahe hain…</p>
+            <p className="py-14 text-center text-sm font-semibold text-muted">Loading rooms…</p>
           ) : visibleRooms.length === 0 ? (
             <div className="mt-6 rounded-3xl border border-dashed border-line bg-card px-6 py-12 text-center">
-              <p className="font-display text-lg font-extrabold">Koi room nahi mila</p>
+              <p className="font-display text-lg font-extrabold">No rooms found</p>
               <p className="mt-1 text-sm text-muted">
-                “Add room” se pehla room banao — beds apne aap ban jayenge.
+                Create your first room with “Add room” — beds are created automatically.
               </p>
             </div>
           ) : (
@@ -425,10 +425,10 @@ export default function Rooms() {
                           onClick={() => bedMutation.mutate(bed)}
                           title={
                             bed.status === 'occupied'
-                              ? 'Occupied bed manually change nahi hota'
+                              ? 'Occupied beds cannot be changed manually'
                               : bed.status === 'vacant'
-                                ? 'Maintenance mark karo'
-                                : 'Vacant mark karo'
+                                ? 'Mark under maintenance'
+                                : 'Mark vacant'
                           }
                           className={`rounded-xl px-3 py-2 text-xs font-extrabold ${BED_STYLES[bed.status]}`}
                         >

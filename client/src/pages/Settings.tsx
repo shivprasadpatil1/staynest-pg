@@ -144,7 +144,7 @@ export default function Settings() {
     {
       key: 'reminderBeforeDue',
       label: 'Email 3 days before due date',
-      detail: 'Tenant ko pehle se yaad dilao',
+      detail: 'Remind the tenant in advance',
     },
     {
       key: 'reminderOnDue',
@@ -154,7 +154,7 @@ export default function Settings() {
     {
       key: 'reminderOverdue',
       label: 'Email when overdue',
-      detail: 'Grace period ke baad reminder',
+      detail: 'After the grace period reminder',
     },
   ];
 
@@ -165,7 +165,7 @@ export default function Settings() {
         <p className="mt-1 text-sm text-muted">
           {activeProperty
             ? `${activeProperty.name} · ${activeProperty.area}, ${activeProperty.city}`
-            : 'Pehle Rooms page se property add karo'}
+            : 'Add a property from the Rooms page first'}
         </p>
       </header>
 
@@ -227,7 +227,7 @@ export default function Settings() {
               />
             </label>
             <label className="mt-3 block text-sm font-bold">
-              Amenities (comma se alag karo)
+              Amenities (separate with commas)
               <input
                 value={form.amenities}
                 onChange={(e) => setForm({ ...form, amenities: e.target.value })}
@@ -241,7 +241,7 @@ export default function Settings() {
               Rent rules
             </p>
             <label className="mt-4 block text-sm font-bold">
-              Rent due date (month ki tarikh)
+              Rent due date (day of the month)
               <input
                 type="number"
                 min={1}
@@ -294,7 +294,7 @@ export default function Settings() {
               />
             </label>
             <p className="mt-3 text-xs text-muted">
-              Naye rules agle bills par lagenge, purane bills nahi badlenge.
+              New rules apply to future bills; existing bills stay unchanged.
             </p>
           </section>
 
@@ -326,7 +326,7 @@ export default function Settings() {
                 <div className="flex items-center justify-between gap-3 py-3 opacity-60">
                   <span>
                     <span className="block text-sm font-bold">WhatsApp reminder</span>
-                    <span className="text-xs text-muted">Phase 2 me aayega</span>
+                    <span className="text-xs text-muted">Coming in Phase 2</span>
                   </span>
                   <input type="checkbox" disabled className="h-5 w-5" />
                 </div>
@@ -341,7 +341,7 @@ export default function Settings() {
                 <div className="flex items-center justify-between py-3">
                   <span>
                     <b>{user?.name}</b>
-                    <span className="block text-xs text-muted">Sab access</span>
+                    <span className="block text-xs text-muted">Full access</span>
                   </span>
                   <span className="rounded-full bg-mint px-3 py-1 text-xs font-extrabold capitalize text-deep">
                     {user?.role}
@@ -351,7 +351,7 @@ export default function Settings() {
                   <span>
                     <b>Manager</b>
                     <span className="block text-xs text-muted">
-                      Daily kaam, payment delete nahi kar sakta
+                      Daily operations, cannot delete payments
                     </span>
                   </span>
                   <span className="rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-deep">
@@ -362,7 +362,7 @@ export default function Settings() {
                   <span>
                     <b>Tenants</b>
                     <span className="block text-xs text-muted">
-                      Sirf apna data dekh sakte hain
+                      Can only see their own data
                     </span>
                   </span>
                   <span className="rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-deep">
@@ -372,11 +372,11 @@ export default function Settings() {
               </div>
               {user?.role === 'owner' && (
                 <div className="mt-4 border-t border-line pt-4">
-                  <p className="text-sm font-extrabold">Manager add karo</p>
+                  <p className="text-sm font-extrabold">Add a manager</p>
                   <input
                     value={managerName}
                     onChange={(e) => setManagerName(e.target.value)}
-                    placeholder="Manager ka naam"
+                    placeholder="Manager's name"
                     className="mt-2 w-full rounded-xl border border-line bg-cream px-3.5 py-2.5 text-sm font-medium outline-none"
                   />
                   <input
@@ -398,7 +398,7 @@ export default function Settings() {
                     onClick={() => managerMutation.mutate()}
                     className="mt-3 rounded-full bg-deep px-5 py-2.5 text-sm font-extrabold text-cream disabled:opacity-60"
                   >
-                    {managerMutation.isPending ? 'Creating…' : 'Manager create karo'}
+                    {managerMutation.isPending ? 'Creating…' : 'Create manager'}
                   </button>
                   {managerMessage && (
                     <p className="mt-3 rounded-xl bg-mint px-3.5 py-2.5 text-sm font-semibold text-deep">
@@ -416,11 +416,11 @@ export default function Settings() {
               disabled={saveMutation.isPending}
               className="rounded-full bg-deep px-6 py-3 font-display text-sm font-extrabold text-cream disabled:opacity-60"
             >
-              {saveMutation.isPending ? 'Saving…' : 'Settings save karo'}
+              {saveMutation.isPending ? 'Saving…' : 'Save settings'}
             </button>
             {saved && (
               <span className="text-sm font-semibold text-deep">
-                Settings save ho gayi.
+                Settings saved.
               </span>
             )}
           </div>
@@ -439,7 +439,7 @@ export default function Settings() {
                 disabled={reminderMutation.isPending}
                 className="rounded-full bg-mint px-4 py-2 text-xs font-extrabold text-deep disabled:opacity-60"
               >
-                {reminderMutation.isPending ? 'Running…' : 'Abhi reminders chalao'}
+                {reminderMutation.isPending ? 'Running…' : 'Run reminders now'}
               </button>
             </div>
             {reminderMessage && (
@@ -453,7 +453,7 @@ export default function Settings() {
                   <p className="text-sm font-bold">{notification.subject}</p>
                   <p className="text-xs text-muted">
                     {notification.tenantName ?? 'Tenant'} ·{' '}
-                    {notification.recipientEmail ?? 'email nahi hai'} ·{' '}
+                    {notification.recipientEmail ?? 'no email'} ·{' '}
                     <span className="font-extrabold capitalize">
                       {notification.status}
                     </span>
@@ -462,8 +462,8 @@ export default function Settings() {
               ))}
               {(notificationsQuery.data ?? []).length === 0 && (
                 <p className="py-3 text-sm text-muted">
-                  Abhi koi reminder nahi bana. Reminder roz apne aap chalta hai, ya
-                  upar button se abhi chalao.
+                  No reminders created yet. Reminders run automatically every day, or
+                  run them now with the button above.
                 </p>
               )}
             </div>
@@ -471,7 +471,7 @@ export default function Settings() {
 
           <div className="rounded-3xl border border-line bg-card p-5">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
-              Activity log — kisne kab kya kiya
+              Activity log — who did what, and when
             </p>
             <div className="mt-2 divide-y divide-line">
               {(auditQuery.data ?? []).slice(0, 8).map((log) => (
@@ -490,7 +490,7 @@ export default function Settings() {
               ))}
               {(auditQuery.data ?? []).length === 0 && (
                 <p className="py-3 text-sm text-muted">
-                  Payment, transfer, move-out aur settings change yahan record honge.
+                  Payments, transfers, move-outs and setting changes will be recorded here.
                 </p>
               )}
             </div>
